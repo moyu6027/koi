@@ -1,3 +1,4 @@
+import { FORK_DEFAULT_RUNTIME_MODE } from "../../txcode/src/brand.ts";
 import {
   ChatImageAttachment,
   ChatFileAttachment,
@@ -29,7 +30,7 @@ export const RuntimeMode = Schema.Literals([
   "full-access",
 ]);
 export type RuntimeMode = typeof RuntimeMode.Type;
-export const DEFAULT_RUNTIME_MODE: RuntimeMode = "full-access";
+export const DEFAULT_RUNTIME_MODE: RuntimeMode = FORK_DEFAULT_RUNTIME_MODE;
 
 const RUNTIME_MODE_RANK: Record<RuntimeMode, number> = {
   "approval-required": 0,

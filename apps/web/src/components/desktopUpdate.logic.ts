@@ -1,3 +1,4 @@
+import { BRAND } from "../../../../packages/txcode/src/brand.ts";
 import { desktopTrackMismatchText } from "@t3tools/client-runtime/state/server";
 import type {
   DesktopBridge,
@@ -12,7 +13,7 @@ import { channelSwitchLabel } from "./sidebar/updateEverything.logic";
 
 export type DesktopUpdateButtonAction = "download" | "install" | "none";
 
-const DEFAULT_DESKTOP_RELEASE_REPOSITORY = "pingdotgg/t3code";
+const DEFAULT_DESKTOP_RELEASE_REPOSITORY = BRAND.releaseRepository;
 const GITHUB_REPOSITORY_SEGMENT = /^[A-Za-z0-9._-]+$/u;
 
 function isValidRepositorySegment(value: string | undefined): value is string {

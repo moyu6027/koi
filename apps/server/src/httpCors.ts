@@ -1,3 +1,4 @@
+import { BRAND } from "../../../packages/txcode/src/brand.ts";
 import { ORCHESTRATION_PROTOCOL_HEADER } from "@t3tools/contracts/environment";
 
 export const browserApiCorsAllowedMethods = ["GET", "POST", "OPTIONS"] as const;
@@ -16,7 +17,12 @@ export const browserApiCorsAllowedHeaders = [
 ] as const;
 export const browserApiCorsExposedHeaders = ["etag", "content-range", "content-encoding"] as const;
 
-export const DESKTOP_RENDERER_ORIGINS = ["t3code://app", "t3code-dev://app"] as const;
+export const DESKTOP_RENDERER_ORIGINS = [
+  "t3code://app",
+  "t3code-dev://app",
+  `${BRAND.slug}://app`,
+  `${BRAND.slug}-dev://app`,
+] as const;
 
 /** MCP refuses every browser Origin with 403, so the browser CORS layer must not answer for it. */
 export const MCP_HTTP_PATH = "/mcp";

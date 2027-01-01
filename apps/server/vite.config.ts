@@ -1,3 +1,4 @@
+import { txcodeBrand } from "../../packages/txcode/src/plugin.ts";
 import "vite-plus/test/config";
 // oxlint-disable-next-line effecttsgo/node-builtin-import -- tsdown embeds the server assets and Pi extension as source text.
 import * as NodeFS from "node:fs";
@@ -103,6 +104,7 @@ export default mergeConfig(
     },
     pack: {
       plugins: [
+        txcodeBrand(),
         {
           // Every server module reads its version from this manifest import.
           name: "t3code:build-version",

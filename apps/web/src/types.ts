@@ -1,3 +1,4 @@
+import { FORK_DEFAULT_RUNTIME_MODE } from "../../../packages/txcode/src/brand.ts";
 import { imageMimeType } from "@t3tools/shared/image";
 import type {
   MessageId,
@@ -31,7 +32,7 @@ import { videoMimeType } from "@t3tools/shared/video";
 export { videoMimeType } from "@t3tools/shared/video";
 
 export type SessionPhase = "disconnected" | "connecting" | "ready" | "running";
-export const DEFAULT_RUNTIME_MODE: RuntimeMode = "full-access";
+export const DEFAULT_RUNTIME_MODE: RuntimeMode = FORK_DEFAULT_RUNTIME_MODE;
 
 export const DEFAULT_INTERACTION_MODE: ProviderInteractionMode = "default";
 export const DEFAULT_THREAD_TERMINAL_HEIGHT = 280;
