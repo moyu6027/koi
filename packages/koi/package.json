@@ -1,0 +1,12 @@
+{
+  "name": "@koi/fork",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --test test/*.check.ts",
+    "icons": "node scripts/generate-icons.ts",
+    "sync": "scripts/sync-upstream.sh",
+    "verify": "pnpm run check && pnpm --dir ../.. run build:desktop && pnpm --dir ../.. exec vp test run packages/contracts packages/shared apps/web/src/components/desktopUpdate.logic.test.ts apps/desktop/src/app apps/server/src/os-jank.test.ts scripts/build-desktop-artifact.test.ts scripts/dev-runner.test.ts"
+  }
+}
