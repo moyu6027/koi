@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // oxlint-disable effecttsgo/node-builtin-import -- Node's typed junction API avoids Windows symlink privileges while keeping the probe isolated.
 
-import { BRAND } from "../packages/txcode/src/brand.ts";
-import { rebrandText, rebrandValue } from "../packages/txcode/src/seams.ts";
+import { BRAND } from "../packages/koi/src/brand.ts";
+import { rebrandText, rebrandValue } from "../packages/koi/src/seams.ts";
 import * as NodeFSP from "node:fs/promises";
 import * as NodeCrypto from "node:crypto";
 import * as NodeModule from "node:module";

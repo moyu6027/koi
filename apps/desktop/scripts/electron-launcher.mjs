@@ -1,4 +1,4 @@
-import { BRAND } from "../../../packages/txcode/src/brand.ts";
+import { BRAND } from "../../../packages/koi/src/brand.ts";
 import * as NodeChildProcess from "node:child_process";
 import * as NodeFS from "node:fs";
 import * as NodeModule from "node:module";
@@ -20,7 +20,7 @@ const APP_BUNDLE_ID = isDevelopment
   : BRAND.bundleId;
 const APP_PROTOCOL_SCHEMES = isDevelopment ? [`${BRAND.slug}-dev`] : [BRAND.slug];
 const LAUNCHER_VERSION = 22;
-const developmentMacIconPngPath = NodePath.join(repoRoot, "packages/txcode/assets/macos-1024.png");
+const developmentMacIconPngPath = NodePath.join(repoRoot, "packages/koi/assets/macos-1024.png");
 const productionMacIconPngPath = developmentMacIconPngPath;
 // oxlint-disable-next-line t3code/no-global-process-runtime -- Standalone launcher script has no Effect runtime.
 const hostPlatform = NodeOS.platform();

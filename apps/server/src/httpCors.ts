@@ -1,4 +1,4 @@
-import { BRAND } from "../../../packages/txcode/src/brand.ts";
+import { BRAND } from "../../../packages/koi/src/brand.ts";
 import { ORCHESTRATION_PROTOCOL_HEADER } from "@t3tools/contracts/environment";
 
 export const browserApiCorsAllowedMethods = ["GET", "POST", "OPTIONS"] as const;

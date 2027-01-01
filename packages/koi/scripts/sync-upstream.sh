@@ -23,12 +23,12 @@ fi
 
 echo "Merging upstream $tag"
 if ! git merge --no-ff -m "chore: merge upstream $tag" "$tag"; then
-  echo "Resolve the conflicts, commit, then run: pnpm --dir packages/txcode run verify" >&2
+  echo "Resolve the conflicts, commit, then run: pnpm --dir packages/koi run verify" >&2
   exit 1
 fi
 
 pnpm install --frozen-lockfile \
   --filter . --filter @t3tools/desktop... --filter t3... --filter @t3tools/web... \
   --filter @t3tools/scripts... --filter @t3tools/oxlint-plugin-t3code...
-pnpm --dir packages/txcode run verify
+pnpm --dir packages/koi run verify
 echo "Merged and verified $tag."

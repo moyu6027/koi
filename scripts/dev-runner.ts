@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { BRAND } from "../packages/txcode/src/brand.ts";
+import { BRAND } from "../packages/koi/src/brand.ts";
 import * as NodeOS from "node:os";
 
 import * as NodeRuntime from "@effect/platform-node/NodeRuntime";

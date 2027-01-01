@@ -1,4 +1,4 @@
-import { WORDMARK_PATH } from "../../../../packages/txcode/src/brand.ts";
+import { WORDMARK_PATH } from "../../../../packages/koi/src/brand.ts";
 
 /** The brand glyphs, in the 15.5309 37 94.3941 56.96 view box. Shared with canvas renderers. */
 export const T3_WORDMARK_VIEWBOX = {

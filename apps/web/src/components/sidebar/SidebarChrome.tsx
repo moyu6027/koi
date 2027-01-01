@@ -1,4 +1,4 @@
-import { BRAND } from "../../../../../packages/txcode/src/brand.ts";
+import { BRAND } from "../../../../../packages/koi/src/brand.ts";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,

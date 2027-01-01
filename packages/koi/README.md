@@ -1,6 +1,6 @@
-# TX Code
+# Koi
 
-这是 [T3 Code](https://github.com/pingdotgg/t3code)（MIT）的二开版本。自己的功能和改动尽量放在 `packages/txcode`，上游文件只做一行级的接入。
+这是 [T3 Code](https://github.com/pingdotgg/t3code)（MIT）的二开版本。自己的功能和改动尽量放在 `packages/koi`，上游文件只做一行级的接入。
 
 ## 改名
 
@@ -36,7 +36,7 @@ pnpm run dist:desktop:dmg:arm64 --build-version 0.1.18
 
 ## 跟进上游
 
-在 `packages/txcode` 下运行：
+在 `packages/koi` 下运行：
 
 ```sh
 pnpm run sync            # 合并最新稳定版
@@ -51,3 +51,4 @@ pnpm run sync v0.1.19    # 合并指定版本
 - T3 Connect 需要自己的中继和登录服务，目前关闭。
 - 模型清单、问题反馈和文档链接仍指向上游；企业管理策略沿用上游的标识。
 - `t3code://pair` 保持不变，以便官方手机应用扫码。手机端没有改品牌。
+- 命令行工具仍叫 `t3`。已装官方 T3 Code 时，不会覆盖它的命令。

@@ -1,4 +1,4 @@
-import { txcodeBrand } from "../../packages/txcode/src/plugin.ts";
+import { koiBrand } from "../../packages/koi/src/plugin.ts";
 import "vite-plus/test/config";
 import * as NodeOS from "node:os";
 
@@ -133,7 +133,7 @@ export default defineConfig({
       },
       outputOptions: { codeSplitting: false },
       entry: ["src/main.ts"],
-      plugins: [rawAssets, txcodeBrand()],
+      plugins: [rawAssets, koiBrand()],
       clean: true,
       deps: {
         alwaysBundle: (id) => !id.startsWith("node:") && !isMainProcessExternal(id),
@@ -144,7 +144,7 @@ export default defineConfig({
     },
     {
       format: "cjs",
-      plugins: [txcodeBrand()],
+      plugins: [koiBrand()],
       outDir: "dist-electron",
       dts: false,
       sourcemap: true,
@@ -168,7 +168,7 @@ export default defineConfig({
     {
       // boot.cjs requires the other two at runtime, so all three stay separate files.
       format: "cjs",
-      plugins: [txcodeBrand()],
+      plugins: [koiBrand()],
       outDir: "dist-electron",
       dts: false,
       sourcemap: true,
@@ -181,7 +181,7 @@ export default defineConfig({
     },
     {
       format: "cjs",
-      plugins: [txcodeBrand()],
+      plugins: [koiBrand()],
       outDir: "dist-electron",
       dts: false,
       sourcemap: true,
@@ -200,14 +200,14 @@ export default defineConfig({
       sourcemap: true,
       outExtensions: () => ({ js: ".cjs" }),
       entry: ["src/preview-pick-preload.ts"],
-      plugins: [pageWorldFunction(), txcodeBrand()],
+      plugins: [pageWorldFunction(), koiBrand()],
       deps: {
         alwaysBundle: (id) => id === "@t3tools/shared/keybindingMatching",
       },
     },
     {
       format: "cjs",
-      plugins: [txcodeBrand()],
+      plugins: [koiBrand()],
       outDir: "dist-electron",
       dts: false,
       sourcemap: true,
@@ -217,7 +217,7 @@ export default defineConfig({
     {
       // Sandboxed preloads must be self-contained, without shared runtime chunks.
       format: "cjs",
-      plugins: [txcodeBrand()],
+      plugins: [koiBrand()],
       outDir: "dist-electron",
       dts: false,
       sourcemap: true,

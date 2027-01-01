@@ -1,4 +1,4 @@
-import { BRAND } from "../../txcode/src/brand.ts";
+import { BRAND } from "../../koi/src/brand.ts";
 import * as Option from "effect/Option";
 import * as Schema from "effect/Schema";
 

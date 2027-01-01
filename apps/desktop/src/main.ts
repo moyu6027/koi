@@ -1,4 +1,4 @@
-import "../../../packages/txcode/src/telemetryOff.ts";
+import "../../../packages/koi/src/telemetryOff.ts";
 import * as MacPermissions from "./permissions/MacPermissions.ts";
 import { handleStdioError } from "./app/stdioErrors.ts";
 

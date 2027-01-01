@@ -38,9 +38,9 @@ NodeTest.test("fork defaults survive merges", async () => {
 
 NodeTest.test("every bundle and entry point loads the fork", () => {
   for (const app of ["web", "server", "desktop"])
-    NodeAssert.match(read(`apps/${app}/vite.config.ts`), /txcodeBrand\(\)/u);
+    NodeAssert.match(read(`apps/${app}/vite.config.ts`), /koiBrand\(\)/u);
   for (const entry of ["apps/server/src/bin.ts", "apps/desktop/src/main.ts"])
-    NodeAssert.match(read(entry), /^import ".*\/txcode\/src\/telemetryOff\.ts";/mu);
+    NodeAssert.match(read(entry), /^import ".*\/koi\/src\/telemetryOff\.ts";/mu);
   NodeAssert.ok(read("apps/web/public/manifest.webmanifest").includes(`"name": "${BRAND.name}"`));
   NodeAssert.ok(read("apps/desktop/package.json").includes(`"productName": "${BRAND.name}"`));
 });

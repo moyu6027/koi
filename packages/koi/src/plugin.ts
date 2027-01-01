@@ -13,8 +13,8 @@ const repoPath = (id: string) =>
  * Rebrands a Vite or Rolldown bundle. Text is replaced in finished chunks, after GT has hashed the
  * English source, so translation keys still match.
  */
-export const txcodeBrand = () => ({
-  name: "txcode:brand",
+export const koiBrand = () => ({
+  name: "koi:brand",
   enforce: "pre" as const,
   // Seams match upstream's source text, so they run before other plugins compile it.
   transform: {

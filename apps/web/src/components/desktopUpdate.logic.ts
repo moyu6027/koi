@@ -1,4 +1,4 @@
-import { BRAND } from "../../../../packages/txcode/src/brand.ts";
+import { BRAND } from "../../../../packages/koi/src/brand.ts";
 import { desktopTrackMismatchText } from "@t3tools/client-runtime/state/server";
 import type {
   DesktopBridge,

@@ -1,4 +1,4 @@
-import { BRAND } from "../../../../packages/txcode/src/brand.ts";
+import { BRAND } from "../../../../packages/koi/src/brand.ts";
 import { AuthPreviewOperateScope } from "@t3tools/contracts/auth";
 import { ThreadId } from "@t3tools/contracts/baseSchemas";
 import { EnvironmentPreviewOpenUrl } from "@t3tools/contracts/environmentHttp";

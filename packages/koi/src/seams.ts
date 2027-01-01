@@ -14,6 +14,17 @@ const { bundleId, name, slug } = BRAND;
  * Only for files that always run from a bundle. Each `from` must occur exactly once.
  */
 export const SEAMS: ReadonlyArray<Seam> = [
+  // The wordmark already spells the whole name.
+  {
+    file: "apps/web/src/components/sidebar/SidebarChrome.tsx",
+    from: '{"Code"}',
+    to: "{null}",
+  },
+  {
+    file: "apps/web/src/components/ui/standalone-page.tsx",
+    from: '<span className="text-lg font-medium tracking-tight">Code</span>',
+    to: "{null}",
+  },
   {
     file: "apps/web/src/components/settings/ScheduledTasksSettings.tsx",
     from: 'runtimeMode: "full-access",',
@@ -134,7 +145,7 @@ export const applySeams = (file: string, source: string): string => {
     if (seam.file !== file) continue;
     if (result.split(seam.from).length !== 2) {
       throw new Error(
-        `TX Code seam no longer matches exactly once in ${file}: ${seam.from}\nUpdate packages/txcode/src/seams.ts.`,
+        `Koi seam no longer matches exactly once in ${file}: ${seam.from}\nUpdate packages/koi/src/seams.ts.`,
       );
     }
     result = result.replace(seam.from, () => seam.to);

@@ -1,4 +1,4 @@
-import { FORK_DEFAULT_RUNTIME_MODE } from "../../txcode/src/brand.ts";
+import { FORK_DEFAULT_RUNTIME_MODE } from "../../koi/src/brand.ts";
 import {
   ChatImageAttachment,
   ChatFileAttachment,

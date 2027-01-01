@@ -1,4 +1,4 @@
-import { FORK_DEFAULT_RUNTIME_MODE } from "../../../packages/txcode/src/brand.ts";
+import { FORK_DEFAULT_RUNTIME_MODE } from "../../../packages/koi/src/brand.ts";
 import { imageMimeType } from "@t3tools/shared/image";
 import type {
   MessageId,
