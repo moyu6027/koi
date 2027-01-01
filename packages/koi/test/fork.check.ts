@@ -44,3 +44,7 @@ NodeTest.test("every bundle and entry point loads the fork", () => {
   NodeAssert.ok(read("apps/web/public/manifest.webmanifest").includes(`"name": "${BRAND.name}"`));
   NodeAssert.ok(read("apps/desktop/package.json").includes(`"productName": "${BRAND.name}"`));
 });
+
+NodeTest.test("the recorded upstream release is valid", () => {
+  NodeAssert.match(read("packages/koi/UPSTREAM"), /^v\d+\.\d+\.\d+\n$/u);
+});

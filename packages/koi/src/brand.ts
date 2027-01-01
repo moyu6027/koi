@@ -3,13 +3,10 @@ export const BRAND = {
   name: "Koi",
   monogram: "KOI",
   slug: "koi",
-  bundleId: "local.koi.app",
+  bundleId: "io.github.moyu6027.koi",
   homeDirectoryName: ".koi",
-  /**
-   * `owner/repo` that serves releases. GitHub logins cannot contain a dot, so this placeholder can
-   * never resolve to a repository somebody else registers.
-   */
-  releaseRepository: "koi.invalid/koi",
+  /** `owner/repo` that serves releases and updates. */
+  releaseRepository: "moyu6027/koi",
 } as const;
 
 export const FORK_DEFAULT_RUNTIME_MODE = "auto-accept-edits";

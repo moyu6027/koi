@@ -21,7 +21,7 @@ bundle ID 和数据目录在正式发布后不要再改，否则用户的数据�
 
 - 权限：`auto-accept-edits`（自动接受编辑，其他操作要确认）。在 `src/brand.ts` 修改。定时任务也用这个默认值；需要无人值守时，在任务里单独选“完全访问”。
 - 遥测：默认关闭，并由 `src/telemetryOff.ts` 在启动时锁定。
-- 更新：发布仓库是不存在的占位地址，所以不会从上游更新。发布时修改 `releaseRepository`，并在打包时设置 `T3CODE_DESKTOP_UPDATE_REPOSITORY=owner/repo`。
+- 更新：应用只从 `moyu6027/koi` 的 GitHub Releases 更新，不会下载上游的安装包。
 
 ## 构建
 
@@ -36,14 +36,28 @@ pnpm run dist:desktop:dmg:arm64 --build-version 0.1.18
 
 ## 跟进上游
 
-在 `packages/koi` 下运行：
+`Koi Sync` 工作流每天检查上游稳定版。有新版时，它会合并到 `sync/<版本>` 分支并开 PR；有冲突时，它会开 issue。
+
+PR 的检查通过后，用 “Create a merge commit” 合并。不要 squash，否则以后每次同步都会重复冲突。
+
+手动同步，在 `packages/koi` 下运行：
 
 ```sh
 pnpm run sync            # 合并最新稳定版
 pnpm run sync v0.1.19    # 合并指定版本
 ```
 
-有冲突时，解决并提交后运行 `pnpm run verify`。不要合并上游 `main`，它每天变动太多。
+有冲突时，解决冲突，把版本写进 `packages/koi/UPSTREAM`，提交后运行 `pnpm run verify`。不要合并上游 `main`，它每天变动太多。
+
+上游自带的工作流都已停用，`Koi Sync` 也会自动停用新增的。
+
+## 发布
+
+在 GitHub Actions 里运行 `Koi Release`。它会打包 macOS（arm64）、Windows（x64）和 Linux（x64），并生成一个草稿版本；在 Releases 页面检查后点发布，用户才会收到更新。
+
+版本号是上游补丁号乘 100 再加修订号：基于 `0.1.18` 的第一版是 `0.1.1801`，第二版是 `0.1.1802`。
+
+安装包目前没有签名。macOS 首次打开要在“系统设置 → 隐私与安全性”里放行，而且没有 Apple 开发者签名就不能自动更新，只能手动下载新版。
 
 ## 已知限制
 
